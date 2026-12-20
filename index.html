@@ -142,6 +142,7 @@ img{display:block;max-width:100%}
 .dinfo{min-width:0;padding-top:1px}
 .dinfo .k{font-size:9.5px;letter-spacing:.24em;color:var(--red);margin-bottom:7px}
 .dinfo h1{margin:0;font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.45;font-weight:600;letter-spacing:.04em}
+.dinfo h1 .sub{display:inline;font-size:.72em;font-weight:400;color:var(--gray);letter-spacing:.02em}
 .dinfo .au{margin-top:8px;font-size:11.5px;color:var(--gray2);letter-spacing:.04em}
 .dinfo .pub{margin-top:3px;font-size:10.5px;color:var(--gray);letter-spacing:.06em}
 .dinfo .tags{margin-top:10px;display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
@@ -301,6 +302,7 @@ img{display:block;max-width:100%}
   .dtop{grid-template-columns:168px 1fr 70px;gap:30px}
   .cvwrap,.cvwrap img{width:168px}
   .dinfo h1{font-size:34px}
+  .dinfo h1 .sub{font-size:.6em}
   .dside .vt{height:150px;font-size:11.5px}
   .acts{display:flex;max-width:430px}
   .actionbar{display:none}
@@ -464,6 +466,11 @@ var IMG = {"hero": "https://media.doubao.com/space/api/box/stream/download/all_b
 var AVBG=["#9c5a4a","#7b6a4f","#5b6f62","#7a5b72","#5f6386","#8a6244"];
 function avBg(n){var s=String(n||"?"),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return AVBG[h%AVBG.length];}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function titleHtml(t){
+  var s=String(t==null?"":t), m=s.match(/^([^：:]{1,40})\s*([：:])\s*(.+)$/);
+  if(m && m[3] && m[1].length>=2 && m[3].length>1) return esc(m[1])+'<span class="sub">'+esc(m[2]+m[3])+'</span>';
+  return esc(s);
+}
 var NOCV="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#F2EDE2"/><rect x="10" y="10" width="280" height="380" fill="none" stroke="#D9D1C0"/><rect x="118" y="24" width="34" height="34" fill="#8C2F22"/><text x="135" y="47" font-size="18" fill="#F7F2E7" text-anchor="middle" font-family="serif">纸</text><text x="150" y="200" font-size="17" fill="#A99E8A" text-anchor="middle" font-family="serif" letter-spacing="6">封 面 待 补</text><text x="150" y="236" font-size="11" fill="#BDB3A0" text-anchor="middle" font-family="serif" letter-spacing="3">ZHISHANG · 2026</text></svg>');
 function coverOf(b){return CDN[b.c]||NOCV;}
 function cats(){var a=["全部"];catRows().forEach(function(r){if(a.indexOf(r[0])<0)a.push(r[0]);});return a;}
@@ -717,7 +724,7 @@ function detail(id){
    + '<a class="back" href="#/"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>回到书目</a>'
    + '<div class="dtop"><div class="cvwrap"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面"></div>'
    + '<div class="dinfo"><div class="k">'+(TOPR[b.id]?'豆瓣 Top250 · 第 '+TOPR[b.id]+' 位':'第 '+(b.id<10?'0':'')+b.id+' 种')+'</div>'
-   + '<h1>'+esc(b.title)+'</h1>'
+   + '<h1>'+titleHtml(b.title)+'</h1>'
    + '<div class="au">'+esc(b.author)+' 著'+(b.translator&&b.translator!=="—"?'　'+esc(b.translator)+' 译':'')+'</div>'
    + '<div class="pub">'+[b.publisher,b.year,b.binding].filter(function(z){return z&&z!=="—";}).map(esc).join(' · ')+'</div>'
    + '<div class="tags">'+(function(){
