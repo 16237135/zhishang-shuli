@@ -322,7 +322,9 @@ img{display:block;max-width:100%}
 .recgrid .rs{margin-top:3px;font-size:10px;letter-spacing:.1em;color:var(--gray)}
 .recgrid .rs b{font-family:"Noto Serif SC",serif;font-weight:600;color:var(--red)}
 @media (max-width:980px){.recgrid{gap:20px 12px}.recgrid .rt{font-size:12px}}
+.recgrid a.rc:nth-child(n+6){display:none}
 @media (max-width:760px){.recgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px}
+  .recgrid a.rc:nth-child(n+6){display:block}
   .recgrid .rt{font-size:11.5px;margin-top:7px}.recgrid .rs{font-size:9.5px}}
 
 /* ---------- 试读模块 ---------- */
@@ -640,8 +642,8 @@ function reco(b){
   function key(t){return (t||"").replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"");}
   function dup(k){for(var j=0;j<keys.length;j++){var o=keys[j];
     if(o&&k&&(o.indexOf(k)===0||k.indexOf(o)===0)) return true;} return false;}
-  for(var pass=0;pass<2&&out.length<5;pass++){
-    for(var i=0;i<picked.length&&out.length<5;i++){
+  for(var pass=0;pass<2&&out.length<6;pass++){
+    for(var i=0;i<picked.length&&out.length<6;i++){
       var x=picked[i],kt=key(x.title);
       if(seen[x.id]||dup(kt)) continue;
       if(pass===0&&(byCat[x.cat]||0)>=3) continue;
