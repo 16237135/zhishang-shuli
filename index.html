@@ -478,6 +478,11 @@ function coverOf(b){return CDN[b.c]||NOCV;}
 function cats(){var a=["全部"];catRows().forEach(function(r){if(a.indexOf(r[0])<0)a.push(r[0]);});return a;}
 function pick(cat){return BOOKS.filter(function(b){return cat==="全部"||b.cat===cat;});}
 function getBook(id){var r=null;BOOKS.forEach(function(b){if(String(b.id)===String(id))r=b;});return r;}
+var SID2ID={},ID2SLUG={};
+BOOKS.forEach(function(b){var m=(b.db||"").match(/subject\/(\d+)/);if(m){ID2SLUG[b.id]=m[1];if(!SID2ID[m[1]])SID2ID[m[1]]=b.id;}else{ID2SLUG[b.id]=String(b.id);}});
+function slugOf(b){return (b&&(ID2SLUG[b.id]||String(b.id)))||"";}
+function idOf(k){if(k===null||k===undefined||k==="")return null;k=String(k);if(SID2ID[k])return SID2ID[k];var n=parseInt(k,10);return getBook(n)?n:null;}
+function curId(){var m=(location.hash||"").match(/^#\/book\/([0-9]+)/);return m?idOf(m[1]):null;}
 function stars(n){var s="";for(var i=0;i<5;i++){s+= i<n ? "★" : "☆";}return s;}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove("on");},1900);}
 document.addEventListener("click",function(e){
@@ -485,8 +490,8 @@ document.addEventListener("click",function(e){
   if(a){var code=a.getAttribute("data-copy");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).catch(function(){});}toast("提取码 "+code+" 已复制（演示）");return;}
   var tr=e.target.closest?e.target.closest("[data-trial]"):null;
   if(tr){var tu=tr.getAttribute("data-trial");
-    var mm=location.hash.match(/^#\/book\/(\d+)/);
-    if(mm&&PVI[parseInt(mm[1],10)]){var pid=parseInt(mm[1],10);pvLoad(pid,function(){pvModalOpen();});return;}
+    var pid0=curId();
+    if(pid0!==null&&PVI[pid0]){pvLoad(pid0,function(){pvModalOpen();});return;}
     if(tu){window.open(tu,"_blank","noopener");}
     else{toast("豆瓣阅读暂无该书试读，可先从下方网盘取书");}
     return;}
@@ -533,7 +538,7 @@ function head(cur){
    + '<a class="nav" href="#" data-open="关于">关于</a></div></header>';
 }
 function bk(b,i){
-  return '<a class="bk" href="#/book/'+b.id+'">'
+  return '<a class="bk" href="#/book/'+slugOf(b)+'">'
    + '<div class="pic"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面" decoding="async"></div>'
    + '<div class="vt">'+esc(b.author)+'</div>'
    + '<div class="au" title="'+esc(b.title)+'">'+esc(b.title)+'</div>'
@@ -655,7 +660,7 @@ function reco(b){
 function recoHtml(b){
   var list=reco(b); if(!list.length) return "";
   return '<div class="recgrid">'+list.map(function(x){
-    return '<a class="rc" href="#/book/'+x.id+'">'
+    return '<a class="rc" href="#/book/'+slugOf(x)+'">'
       +'<div class="rpic"><img src="'+coverOf(x)+'" alt="'+esc(x.title)+' 封面" decoding="async"></div>'
       +'<div class="rt" title="'+esc(x.title)+'">'+esc(x.title)+'</div>'
       +'<div class="rs"><b>'+(x.score||"—")+'</b>　'+esc(x.cat)+'</div></a>';
@@ -682,6 +687,7 @@ function pvShell(b){
    + '</div>';
 }
 function detail(id){
+  id=idOf(id);
   var b=getBook(id); if(!b) return home();
   var spec=b.spec||[["著者",b.author],["译者",b.translator],["出版",b.publisher],["年份",b.year],["页数",b.pages],
     ["装帧",b.binding],["开本",b.format],["ISBN",b.isbn],["字数",b.words],["语言",b.lang],
@@ -758,7 +764,7 @@ function topPage(){
       + '<div class="pw">'+(b?'<img class="cv" src="'+coverOf(b)+'" alt="" decoding="async">':'<span class="cv ph"></span>')+'</div>'
       + '<div class="ti" title="'+esc(x[1])+'">'+esc(x[1])+'</div>'
       + '<div class="meta"><span class="sc">'+x[2]+'</span><span class="st">'+(b?'在架':'待 补')+'</span></div>';
-    return b?('<a class="tp" href="#/book/'+b.id+'">'+inner+'</a>'):('<div class="tp off">'+inner+'</div>');
+    return b?('<a class="tp" href="#/book/'+slugOf(b)+'">'+inner+'</a>'):('<div class="tp off">'+inner+'</div>');
   }).join("");
   return head("TOP250")+'<div class="wrap">'
    + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>豆 瓣 Top 250</h2><span class="l"></span><span class="m">TOP 250</span></div>'
@@ -810,7 +816,7 @@ route();
 /* ===== 站内试读：翻页 / 字号 / 全屏 ===== */
 var pvState={id:null,i:0,fs:false,sz:parseInt(localStorage.getItem("pvfsz")||"0",10)||15};
 function pvData(){var sec=document.getElementById("pvsec");if(!sec)return null;
-  var m=location.hash.match(/^#\/book\/(\d+)/);var id=m?parseInt(m[1],10):null;return PV[id]||null;}
+  var id=curId();return id===null?null:(PV[id]||null);}
 function pvPaint(){
   var d=pvData(); if(!d) return;
   var p=d.pages[pvState.i]; if(!p) return;
@@ -884,7 +890,7 @@ setTimeout(function(){if(document.getElementById("pvsec")){pvState.i=0;pvPaint()
 <script>
 /* ===== 试读弹窗 · 滚动阅读 ===== */
 var pvmSz=parseInt(localStorage.getItem("pvfsz")||"0",10)||15, pvmEnded=false, pvmKey=null;
-function pvmD(){var m=location.hash.match(/^#\/book\/(\d+)/);return m?PV[parseInt(m[1],10)]:null;}
+function pvmD(){var id=curId();return id===null?null:PV[id];}
 function pvmBuild(){
   var d=pvmD();if(!d)return;
   var old=document.getElementById("pvmask"); if(old) old.parentNode.removeChild(old);
@@ -951,8 +957,8 @@ document.addEventListener("keydown",function(e){
 });
 window.addEventListener("hashchange",function(){pvModalClose();});
 setTimeout(function(){
-  var mm=location.hash.match(/^#\/book\/(\d+)/);
-  if(/[?&]pv=1/.test(location.search)&&mm&&PVI[parseInt(mm[1],10)])pvLoad(parseInt(mm[1],10),function(){pvModalOpen();});
+  var pid1=curId();
+  if(/[?&]pv=1/.test(location.search)&&pid1!==null&&PVI[pid1])pvLoad(pid1,function(){pvModalOpen();});
 },400);
 </script>
 </body>
