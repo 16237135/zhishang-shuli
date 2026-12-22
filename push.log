@@ -1,9 +1,0 @@
-warning: ----------------- SECURITY WARNING ----------------
-warning: | TLS certificate verification has been disabled! |
-warning: ---------------------------------------------------
-warning: HTTPS connections may not be secure. See https://aka.ms/gcm/tlsverify 
-for more information.
-warning: auto-detection of host provider took too long (>2000ms)
-warning: see https://aka.ms/gcm/autodetect for more information.
-remote: No anonymous write access.
-fatal: Authentication failed for 'https://20.6.7.17/16237135/zhishang-shuli.git/'
