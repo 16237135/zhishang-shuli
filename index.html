@@ -586,6 +586,15 @@ function ranked(){
   return a;
 }
 var RANK=ranked();
+/* 最近一批入库的书（按 open 日期取最新一批，id 倒序） */
+var NEWB=(function(){
+  var mx="";
+  BOOKS.forEach(function(b){ if(b.open&&b.open>mx) mx=b.open; });
+  var a=BOOKS.filter(function(b){ return b.open===mx; });
+  a.sort(function(x,y){ return y.id-x.id; });
+  return a;
+})();
+function isNew(c){ return c==="新上架"; }
 /* 首页先展：按封面设计挑出的五十种，不限题材 */
 var PICKS=[74,73,448,153,228,92,389,176,186,312,361,616,107,115,142,201,383,148,151,447,347,513,505,359,526,443,745,700,332,239,9,419,635,670,696,812,457,340,841,624,651,486,45,566,331,832,306,308,346,562];
 var PICKMAP={}; PICKS.forEach(function(id,i){PICKMAP[id]=i;});
@@ -597,6 +606,7 @@ var PICKMAP={}; PICKS.forEach(function(id,i){PICKMAP[id]=i;});
 })();
 function shelfList(){
   var cat=shelf.cat||"全部", q=shelf.q.trim().toLowerCase();
+  if(cat==="新上架") return NEWB;
   var base=cat==="全部"?RANK:RANK.filter(function(b){return b.cat===cat;});
   if(!q) return base;
   return base.filter(function(b){
@@ -612,7 +622,7 @@ function shelfRender(){
   var cnt=document.getElementById("cnt");
   if(cnt){
     var l='<span class="l"><b>'+list.length+'</b> 种'+(cat==="全部"?" 在架":" · "+esc(cat))+'</span>';
-    var t=has?('「'+esc(shelf.q.trim())+'」 · 共 '+BOOKS.length+' 种'):(cat==="全部"?"封面五十选在前 · 点封面进书":"共 "+BOOKS.length+" 种 · 点「全部」看全书目");
+    var t=has?('「'+esc(shelf.q.trim())+'」 · 共 '+BOOKS.length+' 种'):(cat==="全部"?"封面五十选在前 · 点封面进书":(cat==="新上架"?"最近一批入库 · 按上架时间倒序":"共 "+BOOKS.length+" 种 · 点「全部」看全书目"));
     cnt.innerHTML=l+'<span class="tip">'+t+'</span>';
   }
   var more=document.getElementById("more");
@@ -636,7 +646,11 @@ function home(){
    + '<div class="cap"><div class="lead"><div class="kick">卷 七 · 藏 书</div>'
    + '<p>书按册收，读不必赶。不必读完，也不必读快——<br>在某一页停下来，就是读过了。</p></div>'
    + '<div class="vt">一页一页，<br>慢慢<em>读</em>。</div></div></section>'
-   + '<section class="sec"><div class="sh"><span class="no">其 一</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?esc(shelf.cat)+' 类':'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
+   + '<section class="sec"><div class="sh"><span class="no">其 一</span><h2>新 上 架</h2><span class="l"></span><span class="m">NEW ARRIVALS</span></div>'
+   + '<div class="cnt"><span class="l"><b>'+NEWB.length+'</b> 种 新入藏</span><span class="tip">最近一批上架 · 点封面进书</span></div>'
+   + '<div class="grid">'+NEWB.slice(0,PAGE).map(bk).join("")+'</div>'
+   + '<button class="more" data-cat="新上架">看 全部 '+NEWB.length+' 种 新 书</button></section>'
+   + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?(shelf.cat==="新上架"?"新 上 架":esc(shelf.cat)+' 类'):'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
    + '<div class="srch" id="srchbox"><span class="sg">检</span>'
    + '<input id="q" type="search" placeholder="搜书名、作者或分类，几千本也翻得到" autocomplete="off" spellcheck="false">'
    + '<span class="clr" id="clr">清 除</span></div>'
