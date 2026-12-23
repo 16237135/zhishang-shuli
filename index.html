@@ -501,10 +501,11 @@ function coverOf(b){return CDN[b.c]||NOCV;}
 function cats(){var a=["全部"];catRows().forEach(function(r){if(a.indexOf(r[0])<0)a.push(r[0]);});return a;}
 function pick(cat){return BOOKS.filter(function(b){return cat==="全部"||b.cat===cat;});}
 function getBook(id){var r=null;BOOKS.forEach(function(b){if(String(b.id)===String(id))r=b;});return r;}
+var ALIAS={"900000002":37275114,"900000005":37114616,"900000007":1208002,"900000008":35061580,"900000015":37524409,"900000018":3100584,"900000020":26303655,"900000021":26879141,"900000022":4841303,"900000026":27025492,"900000027":7050957};
 var SID2ID={},ID2SLUG={};
 BOOKS.forEach(function(b){var m=(b.db||"").match(/subject\/(\d+)/);if(m){ID2SLUG[b.id]=m[1];if(!SID2ID[m[1]])SID2ID[m[1]]=b.id;}else{ID2SLUG[b.id]=String(b.id);}});
 function slugOf(b){return (b&&(ID2SLUG[b.id]||String(b.id)))||"";}
-function idOf(k){if(k===null||k===undefined||k==="")return null;k=String(k);if(SID2ID[k])return SID2ID[k];var n=parseInt(k,10);return getBook(n)?n:null;}
+function idOf(k){if(k===null||k===undefined||k==="")return null;k=String(k);if(typeof ALIAS!=="undefined"&&ALIAS[k])k=String(ALIAS[k]);if(SID2ID[k])return SID2ID[k];var n=parseInt(k,10);return getBook(n)?n:null;}
 function curId(){var m=(location.hash||"").match(/^#\/book\/([0-9]+)/);return m?idOf(m[1]):null;}
 function stars(n){var s="";for(var i=0;i<5;i++){s+= i<n ? "★" : "☆";}return s;}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.classList.remove("on");},1900);}
