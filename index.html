@@ -483,12 +483,12 @@ function pvLoad(id,cb){
   s.onerror=function(){toast("试读载入失败，请检查 previews 目录");};
   document.head.appendChild(s);
 };
-/* BUY 见 data-full.js */;
+/* BUY 见 data-lite.js */;
 /* CDN 见 data-lite.js */;
 /* BOOKS 见 data-lite.js */;
 var DRIVES = [];
-var IMG = {"hero": "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OEWKbWQEvotLpkxdmNPcsJA0nQe"};
-var AVBG=["#9c5a4a","#7b6a4f","#5b6f62","#7a5b72","#5f6386","#8a6244"];
+/* IMG 见 data-lite.js */;
+/* AVBG 见 data-lite.js */;
 function avBg(n){var s=String(n||"?"),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return AVBG[h%AVBG.length];}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function titleHtml(t){
@@ -814,9 +814,9 @@ function topPage(){
    + '<div class="ft2"><span>纸上 · 花笺</span><span>|</span><span>榜单引自豆瓣读书 Top 250</span><span>|</span><span>© 2026</span></div></div>';
 }
 
-/* ===== 详情页按需加载全字段 ===== */
+/* ===== 详情页按需加载全字段（按 id 分片，只取一条所在小片） ===== */
 function ensureFull(id, cb){
-  if(window.__FULL){ cb(); return; }
+  if(window.__FULLSET && window.__FULLSET[id]){ cb(); return; }
   var b=getBook(id)||{};
   var cv=coverOf(b);
   document.getElementById("app").innerHTML=
@@ -830,21 +830,28 @@ function ensureFull(id, cb){
     +'<div style="margin-top:20px;color:var(--gray);font-size:11.5px;letter-spacing:.2em">正 在 载 入 书 页 …</div>'
     +'</div></div></div>';
   window.scrollTo(0,0);
-  if(window.__FULLING){ window.__FULLCB=cb; return; }
-  window.__FULLING=true; window.__FULLCB=cb;
+  var ch=(window.CHUNKOF||{})[id];
+  if(ch==null){ window.__FULLSET=window.__FULLSET||{}; window.__FULLSET[id]=1; cb(); return; }
+  var q=window.__Q||(window.__Q={});
+  if(q[ch]){ q[ch].push([id,cb]); return; }
+  q[ch]=[[id,cb]];
   var sc=document.createElement("script");
-  sc.src="data-full.js";
+  sc.src="data-f/"+ch+".js";
   sc.onload=function(){
-    window.__FULL=true; window.__FULLING=false;
-    BOOKS.forEach(function(x){
-      var f=window.BOOKS_FULL&&window.BOOKS_FULL[x.id];
-      if(f){ for(var k in f){ x[k]=f[k]; } }
-    });
-    var f2=window.__FULLCB; window.__FULLCB=null;
-    if(f2) f2();
+    var obj=window.BOOKS_FULL||{};
+    var idx=window.__BIX;
+    if(!idx){ idx=window.__BIX={}; BOOKS.forEach(function(x){ idx[x.id]=x; }); }
+    window.__FULLSET=window.__FULLSET||{};
+    for(var k in obj){
+      var t=idx[k];
+      if(t){ for(var f in obj[k]){ t[f]=obj[k][f]; } }
+      window.__FULLSET[k]=1;
+    }
+    var wait=q[ch]||[]; delete q[ch];
+    for(var i=0;i<wait.length;i++){ wait[i][1](); }
   };
   sc.onerror=function(){
-    window.__FULLING=false;
+    delete q[ch];
     document.getElementById("app").innerHTML='<div class="wrap" style="padding:60px 20px;text-align:center;color:var(--red);font-size:13px;letter-spacing:.1em">书页数据加载失败，请检查网络后重试</div>';
   };
   document.head.appendChild(sc);
@@ -853,7 +860,8 @@ function ensureFull(id, cb){
 function route(){
   var m=(location.hash||"#/").match(/^#\/book\/(\d+)/);
   var tp=/^#\/top250/.test(location.hash||"");
-  if(m && !window.__FULL){ ensureFull(m[1], function(){ route(); }); return; }
+  if(m){ var _k=idOf(m[1]);
+    if(_k!=null && !(window.__FULLSET&&window.__FULLSET[_k])){ ensureFull(_k, function(){ route(); }); return; } }
   document.getElementById("app").innerHTML=m?detail(m[1]):(tp?topPage():home());
   if(!m&&!tp) shelfRender();
   window.scrollTo(0,0);
@@ -1042,4 +1050,3 @@ setTimeout(function(){
 </script>
 </body>
 </html>
-/* IMG 见 data-lite.js *//* AVBG 见 data-lite.js */
