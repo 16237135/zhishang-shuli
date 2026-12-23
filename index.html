@@ -593,7 +593,7 @@ var NEWB=(function(){
   var mx="";
   BOOKS.forEach(function(b){ if(b.open&&b.open>mx) mx=b.open; });
   var a=BOOKS.filter(function(b){ return b.open===mx; });
-  a.sort(function(x,y){ return y.id-x.id; });
+  a.sort(function(x,y){ return ((y.seq||0)-(x.seq||0))||(y.id-x.id); });
   return a;
 })();
 function isNew(c){ return c==="新上架"; }
