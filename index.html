@@ -988,7 +988,7 @@ function pvmBuild(){
    +'<button data-pvm="fsz-">A−</button><button data-pvm="fsz+">A＋</button><button class="x" data-pvm="close">×</button></div>'
    +'<div class="db"><div class="dp" id="pvmScroll"><div id="pvmBody"></div>'
    +'<div class="pvend">— 试 读 到 此 处 为 止 —<br><span>全本请用网盘线路取书</span></div></div></div>'
-   +'<div class="df"><span>已 读</span><div class="track"><i id="pvmTrack"></i></div><span id="pvmPct">0%</span><span class="pvn">共 '+d.pages.length+' 页节选 · 滚动阅读</span></div>'
+   +'<div class="df"><span>已 读</span><div class="track"><i id="pvmTrack"></i></div><span id="pvmPct">0%</span><span class="pvn">共 '+d.pages.length+' 页节选 · '+(d.k==='meta'?'内容来自豆瓣条目':'滚动阅读')+'</span></div>'
    +'</div>';
   document.body.appendChild(wrap);
   var body=document.getElementById("pvmBody");
