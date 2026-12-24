@@ -763,7 +763,7 @@ function detail(id){
   if(b.reviews&&b.reviews.length){
     sec('短评'+(b.reveval?'<em class="hint">'+esc(b.reveval)+'</em>':''),b.reviews.map(function(r){
         return '<div class="rv"><div class="t">'
-          + (r.av?'<img class="av" src="'+r.av+'" alt="'+esc(r.u)+'">':'<span class="av avt" style="background:'+avBg(r.u)+'">'+esc((r.u||"?").slice(0,1))+'</span>')
+          + (r.av?'<img class="av" src="'+r.av+'" alt="'+esc(r.u)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<span class="av avt" style="background:'+avBg(r.u)+'">'+esc((r.u||"?").slice(0,1))+'</span>')
           + '<b>'+esc(r.u)+'</b>'
           + (r.uid?'<span class="id">'+esc(r.uid)+'</span>':'')
           + (r.vote?'<span class="v">'+r.vote+' 人有用</span>':'<span class="v"></span>')
