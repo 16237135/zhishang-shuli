@@ -464,6 +464,20 @@ img{display:block;max-width:100%}
 }
 @keyframes skel{0%{background-position:200% 0}100%{background-position:-80% 0}}
 </style>
+
+<!-- SEO / 分享 -->
+<meta name="description" content="纸上 · 花笺书库：收录 1755 本中文电子书，支持按分类、TOP250 浏览，在线阅读试读，百度网盘与夸克网盘下载。">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://16237135.github.io/zhishang-shuli/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23faf7f1%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%225%22%20fill%3D%22%239e3b32%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-size%3D%2226%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23faf7f1%22%3E%E7%AC%BA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="cover.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="纸上 · 花笺书库">
+<meta property="og:title" content="纸上 · 花笺书库">
+<meta property="og:description" content="1755 本中文电子书，分类浏览、TOP250、在线试读、网盘下载。">
+<meta property="og:url" content="https://16237135.github.io/zhishang-shuli/index.html">
+<meta property="og:image" content="https://16237135.github.io/zhishang-shuli/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div id="app"><div style="padding:0 0 40px"><div style="display:flex;align-items:center;gap:11px;padding:15px 20px 13px;border-bottom:1px solid rgba(31,28,24,.13)"><span style="width:26px;height:26px;background:#9e3b32;color:#fff;display:grid;place-items:center;font-family:'Noto Serif SC',serif;font-size:14px">笺</span><b style="font-family:'Noto Serif SC',serif;font-size:16px;letter-spacing:.36em;font-weight:600">纸上</b><span style="flex:1"></span><span style="font-size:11px;color:#9b9184;letter-spacing:.18em">载 入 中</span></div><div style="max-width:1180px;margin:0 auto;padding:0 20px"><div style="height:240px;margin-top:26px;background:linear-gradient(100deg,#f2ece1 30%,#f7f2ea 50%,#f2ece1 70%);background-size:200% 100%;animation:skel 1.4s linear infinite"></div><div style="margin-top:34px;font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:.3em;color:#6c6357">其 一 · 新 上 架</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px;margin-top:22px"><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div></div></div></div></div>
@@ -862,6 +876,15 @@ function route(){
     if(_k!=null && !(window.__FULLSET&&window.__FULLSET[_k])){ ensureFull(_k, function(){ route(); }); return; } }
   document.getElementById("app").innerHTML=m?detail(m[1]):(tp?topPage():home());
   if(!m&&!tp) shelfRender();
+  try{
+    var _b=null; if(m){ for(var _i=0;_i<BOOKS.length;_i++){ if(String(BOOKS[_i].id)===String(m[1])){_b=BOOKS[_i];break;} } }
+    var _t=m&&_b?(_b.title+" · 纸上书库"):(tp?"TOP250 · 纸上书库":"纸上 · 花笺书库");
+    if(document.title!==_t) document.title=_t;
+    var _md=document.querySelector('meta[name="description"]');
+    if(_md) _md.setAttribute("content", (m&&_b)?(_b.title+"（"+(_b.author||"")+"）《"+_b.title+"》简介、豆瓣评分、在线试读与百度/夸克网盘下载 — 纸上 · 花笺书库"):"纸上 · 花笺书库：1755 本中文电子书，分类浏览、TOP250、在线试读、百度网盘与夸克网盘下载。");
+    var _og=document.querySelector('meta[property="og:title"]');
+    if(_og) _og.setAttribute("content",_t);
+  }catch(e){}
   window.scrollTo(0,0);
 }
 document.addEventListener("input",function(e){
