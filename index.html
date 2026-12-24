@@ -728,7 +728,7 @@ function detail(id){
   id=idOf(id);
   var b=getBook(id); if(!b) return home();
   var spec=b.spec||[["著者",b.author],["译者",b.translator],["出版",b.publisher],["年份",b.year],["页数",b.pages],
-    ["装帧",b.binding],["开本",b.format],["ISBN",b.isbn],["字数",b.words],["语言",b.lang],
+    ["装帧",b.binding],["开本",b.format],["ISBN",b.isbn],["定价",b.price],["字数",b.words],["语言",b.lang],
     ["文件",b.file],["大小",b.size],["入藏",b.open]];
   var dl=(b.drives&&b.drives.length)?b.drives:null; var dr=dl;
   var trialBtn=b.trial?('data-trial="'+b.trial+'"'):'data-trial=""';
@@ -758,11 +758,8 @@ function detail(id){
   }else if(b.ed){
     sec('内容简介','<p class="edtag">编 者 按</p><p class="lead">'+esc(b.ed)+'</p><p class="ednote">豆瓣无此条目的简介，此段由编者依书名、著者与分类概述，仅供参看。</p>');
   }
-  sec('书籍详细信息','<dl class="spec">'+spec.map(function(s){return '<div class="r"><dt>'+s[0]+'</dt><div class="dots"></div><dd>'+esc(s[1])+'</dd></div>';}).join("")+'</dl>');
-  if(b.toc&&b.toc.length){
-    sec('目录'+(b.toc.length>1?'<em class="hint">共 '+b.toc.length+' 节 · 据电子书文件整理</em>':''),
-      '<ul class="toclist">'+b.toc.map(function(x){return '<li><span class="t">'+esc(x[0])+'</span><span class="dots"></span><span class="p">'+esc(x[1]||"—")+'</span></li>';}).join('')+'</ul>');
-  }
+  var spv=spec.filter(function(s){var v=s[1];if(v===null||v===undefined)return false;v=String(v).trim();return v!==""&&v!=="—"&&v!=="-"&&v!=="Unknown";});
+  if(spv.length){sec('书籍详细信息','<dl class="spec">'+spv.map(function(s){return '<div class="r"><dt>'+s[0]+'</dt><div class="dots"></div><dd>'+esc(s[1])+'</dd></div>';}).join("")+'</dl>');}
   if(b.reviews&&b.reviews.length){
     sec('短评'+(b.reveval?'<em class="hint">'+esc(b.reveval)+'</em>':''),b.reviews.map(function(r){
         return '<div class="rv"><div class="t">'
