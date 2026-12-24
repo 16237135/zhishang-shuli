@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>纸上 · 花笺书库</title>
+<link rel="preconnect" href="https://media.doubao.com" crossorigin>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
 :root{
@@ -577,7 +579,7 @@ function head(cur){
 }
 function bk(b,i){
   return '<a class="bk" href="#/book/'+slugOf(b)+'">'
-   + '<div class="pic"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面" decoding="async"></div>'
+   + '<div class="pic"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面" loading="lazy" decoding="async"></div>'
    + '<div class="vt">'+esc(b.author)+'</div>'
    + '<div class="au" title="'+esc(b.title)+'">'+esc(b.title)+'</div>'
    + '<div class="mt"><b>'+b.score+'</b><i></i><span>'+esc(b.cat)+'</span>'+(b.file?'<i></i><span class="f">'+esc(b.file)+(b.pdf?'·PDF':'')+'</span>':'')+'</div></a>';
