@@ -526,13 +526,27 @@ mark{background:rgba(158,59,50,.14);color:inherit;padding:0 1px;border-radius:1p
 
 var PV = {};
 /* PVI 见 data-lite.js */;
+/* 先取 previews/<id>.json（新格式），没有再退回老的 pv_<id>.js */
 function pvLoad(id,cb){
   if(PV[id]) return cb();
-  var s=document.createElement("script");
-  s.src="previews/pv_"+id+".js";
-  s.onload=function(){cb();};
-  s.onerror=function(){toast("试读载入失败，请检查 previews 目录");};
-  document.head.appendChild(s);
+  var ok=false;
+  function legacy(){
+    if(ok) return;
+    var s=document.createElement("script");
+    s.src="previews/pv_"+id+".js";
+    s.onload=function(){ ok=true; cb(); };
+    s.onerror=function(){ toast("试读载入失败，请检查 previews 目录"); };
+    document.head.appendChild(s);
+  }
+  if(window.fetch){
+    fetch("previews/"+id+".json",{cache:"force-cache"}).then(function(r){
+      if(!r.ok) throw new Error("404");
+      return r.json();
+    }).then(function(d){
+      if(!d||!d.pages||!d.pages.length) throw new Error("empty");
+      PV[id]=d; ok=true; cb();
+    }).catch(function(){ legacy(); });
+  } else { legacy(); }
 };
 /* BUY 见 data-lite.js */;
 /* CDN 见 data-lite.js */;
@@ -549,6 +563,9 @@ function titleHtml(t){
 }
 var NOCV="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="300" height="400" fill="#F2EDE2"/><rect x="10" y="10" width="280" height="380" fill="none" stroke="#D9D1C0"/><rect x="118" y="24" width="34" height="34" fill="#8C2F22"/><text x="135" y="47" font-size="18" fill="#F7F2E7" text-anchor="middle" font-family="serif">纸</text><text x="150" y="200" font-size="17" fill="#A99E8A" text-anchor="middle" font-family="serif" letter-spacing="6">封 面 待 补</text><text x="150" y="236" font-size="11" fill="#BDB3A0" text-anchor="middle" font-family="serif" letter-spacing="3">ZHISHANG · 2026</text></svg>');
 function coverOf(b){return CDN[b.c]||NOCV;}
+/* 无封面（无图或宣纸占位图）的书：不在首页展示 */
+var PHC={900001002:1,900001007:1,900001008:1,900001009:1,900000101:1,900000102:1,900000103:1,900000104:1,900000105:1,900000106:1,900000107:1,900000108:1,900000109:1,900000110:1,900000111:1,900000112:1,900000113:1,900000114:1,900000115:1,900000116:1,900000117:1,900000118:1,900000119:1,900000120:1,900000121:1,900000122:1,900000123:1,900000124:1,900000125:1};
+function hasCV(b){return !!CDN[b.c]&&!PHC[b.id];}
 function cats(){var a=["全部"];catRows().forEach(function(r){if(a.indexOf(r[0])<0)a.push(r[0]);});return a;}
 function pick(cat){return BOOKS.filter(function(b){return cat==="全部"||b.cat===cat;});}
 function getBook(id){var r=null;BOOKS.forEach(function(b){if(String(b.id)===String(id))r=b;});return r;}
@@ -644,7 +661,7 @@ var RANK=ranked();
 var NEWB=(function(){
   var mx="";
   BOOKS.forEach(function(b){ if(b.open&&b.open>mx) mx=b.open; });
-  var a=BOOKS.filter(function(b){ return b.open===mx; });
+  var a=BOOKS.filter(function(b){ return b.open===mx&&hasCV(b); });
   a.sort(function(x,y){ return ((y.seq||0)-(x.seq||0))||(y.id-x.id); });
   return a;
 })();
@@ -765,6 +782,13 @@ function goBook(id){ histPush(shelf.q); sugHide(); location.hash="#/book/"+id; }
 function shelfRender(){
   var grid=document.getElementById("grid"); if(!grid) return;
   var list=shelfList(), has=shelf.q.trim()!=="", cat=shelf.cat||"全部";
+  if(!has && cat==="全部"){
+    grid.innerHTML="";
+    var e0=document.getElementById("empty"); if(e0) e0.style.display="none";
+    var c0=document.getElementById("cnt"); if(c0) c0.innerHTML="";
+    var m0=document.getElementById("more"); if(m0) m0.style.display="none";
+    return;
+  }
   grid.innerHTML=list.slice(0,shelf.shown).map(bk).join("");
   var emp=document.getElementById("empty"); if(emp) emp.style.display=list.length?"none":"block";
   var cnt=document.getElementById("cnt");
@@ -794,19 +818,19 @@ function home(){
    + '<div class="cap"><div class="lead"><div class="kick">卷 七 · 藏 书</div>'
    + '<p>书按册收，读不必赶。不必读完，也不必读快——<br>在某一页停下来，就是读过了。</p></div>'
    + '<div class="vt">一页一页，<br>慢慢<em>读</em>。</div></div></section>'
-   + '<section class="sec"><div class="sh"><span class="no">其 一</span><h2>新 上 架</h2><span class="l"></span><span class="m">NEW ARRIVALS</span></div>'
-   + '<div class="cnt"><span class="l"><b>'+NEWB.length+'</b> 种 新入藏</span><span class="tip">最近一批上架 · 点封面进书</span></div>'
-   + '<div class="grid">'+NEWB.slice(0,PAGE).map(bk).join("")+'</div>'
-   + '<button class="more" data-cat="新上架">看 全部 '+NEWB.length+' 种 新 书</button></section>'
-   + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?(shelf.cat==="新上架"?"新 上 架":esc(shelf.cat)+' 类'):'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
+   + '<section class="sec"><div class="sh"><span class="no">其 一</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?(shelf.cat==="新上架"?"新 上 架":esc(shelf.cat)+' 类'):'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
    + '<div class="srch" id="srchbox"><span class="sg">检</span>'
    + '<input id="q" type="search" placeholder="搜书名、作者或分类，几千本也翻得到" autocomplete="off" spellcheck="false">'
    + '<span class="clr" id="clr">清 除</span>'
    + '<div class="sug" id="sug"></div></div>'
    + '<div class="cnt" id="cnt"></div>'
-   + '<div class="grid" id="grid">'+BOOKS.slice(0,PAGE).map(bk).join("")+'</div>'
+   + '<div class="grid" id="grid"></div>'
    + '<div class="empty" id="empty">架上暂时没有这一本。<br>换个书名，或只打<em>两个字</em>试试。</div>'
    + '<button class="more" id="more"></button></section>'
+   + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>新 上 架</h2><span class="l"></span><span class="m">NEW ARRIVALS</span></div>'
+   + '<div class="cnt"><span class="l"><b>'+NEWB.length+'</b> 种 新入藏</span><span class="tip">最近一批上架 · 点封面进书</span></div>'
+   + '<div class="grid">'+NEWB.slice(0,PAGE).map(bk).join("")+'</div>'
+   + '<button class="more" data-cat="新上架">看 全部 '+NEWB.length+' 种 新 书</button></section>'
    + '<div class="ft2"><span>纸上 · 花笺</span><span>|</span><span>书目信息采自豆瓣与本地书库</span><span>|</span><span>© 2026</span></div></div>';
 }
 function reco(b){
