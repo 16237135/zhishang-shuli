@@ -155,6 +155,8 @@ img{display:block;max-width:100%}
 .cvwrap:after{content:"";position:absolute;inset:6px -6px -6px 6px;border:1px solid var(--red);opacity:.5}
 .dinfo{min-width:0;padding-top:1px}
 .dinfo .k{font-size:9.5px;letter-spacing:.24em;color:var(--red);margin-bottom:7px}
+.dinfo .k.hn{letter-spacing:.06em;margin-bottom:8px}
+.dinfo .k.hn i{font-style:normal;display:inline-block;font-size:10px;letter-spacing:.2em;color:var(--red);padding:0;margin-right:10px;line-height:1.5;border:0;background:none}
 .dinfo h1{margin:0;font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.45;font-weight:600;letter-spacing:.04em}
 .dinfo h1 .sub{display:block;margin-top:3px;font-size:.58em;font-weight:400;color:var(--gray);letter-spacing:.02em;line-height:1.4}
 .dinfo .au{margin-top:8px;font-size:11.5px;color:var(--gray2);letter-spacing:.04em}
@@ -892,9 +894,9 @@ function detail(id){
   ab.innerHTML=barHtml;
   var ord=["其一","其二","其三","其四","其五","其六"],blks=[];
   function sec(t,inner){blks.push('<section class="blk"><h2><span class="n">'+(ord[blks.length]||"其七")+'</span>'+t+'</h2>'+inner+'</section>');}
-  var ip=[];
-  (b.lead||'').split(/\n+/).forEach(function(t){if(t.trim())ip.push(t.trim());});
-  [b.d1,b.d2].forEach(function(v){(v||'').split(/\n+/).forEach(function(t){if(t.trim())ip.push(t.trim());});});
+  var ip=[],keep=function(t){t=t.trim();return !!t&&!/^[\*·•・\.\-—\s]+$/.test(t);};
+  (b.lead||'').split(/\n+/).forEach(function(t){if(keep(t))ip.push(t.trim());});
+  [b.d1,b.d2].forEach(function(v){(v||'').split(/\n+/).forEach(function(t){if(keep(t))ip.push(t.trim());});});
   if(ip.length){
     sec('内容简介',ip.map(function(t,i){return '<p'+(i===0?' class="lead"':'')+'>'+esc(t)+'</p>';}).join(''));
   }else if(b.blurb){
@@ -919,7 +921,7 @@ function detail(id){
   return head(b.cat)+'<div class="wrap dt">'
    + '<a class="back" href="#/"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>回到书目</a>'
    + '<div class="dtop"><div class="cvwrap"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面"></div>'
-   + '<div class="dinfo"><div class="k">'+(TOPR[b.id]?'豆瓣 Top250 · 第 '+TOPR[b.id]+' 位':'第 '+(b.id<10?'0':'')+b.id+' 种')+'</div>'
+   + '<div class="dinfo"><div class="k'+((b.hn&&b.hn.length)?' hn':'')+'">'+((b.hn&&b.hn.length)?b.hn.slice(0,2).map(function(t){return '<i>'+esc(t)+'</i>';}).join(''):(TOPR[b.id]?'豆瓣 Top250 · 第 '+TOPR[b.id]+' 位':'第 '+(b.id<10?'0':'')+b.id+' 种'))+'</div>'
    + '<h1>'+titleHtml(b.title)+'</h1>'
    + '<div class="au">'+esc(b.author)+' 著'+(b.translator&&b.translator!=="—"?'　'+esc(b.translator)+' 译':'')+'</div>'
    + '<div class="pub">'+[b.publisher,b.year,b.binding].filter(function(z){return z&&z!=="—";}).map(esc).join(' · ')+'</div>'
