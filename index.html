@@ -79,6 +79,21 @@ img{display:block;max-width:100%}
 
 /* ---------- grid ---------- */
 .sec{margin-top:36px}
+/* ---------- 首页：只有搜索 ---------- */
+.srchpage{padding-top:6px}
+.srchpage .sfirst{margin-top:26px}
+.srchpage .srch{padding:12px 0 12px;margin:0}
+.srchpage .srch input{font-size:15px}
+.srchpage .grid{margin-top:28px}
+.srchpage .cnt{margin-top:16px}
+.srchpage .empty{margin-top:26px}
+@media(min-width:900px){
+  .srchpage .sfirst{margin-top:60px}
+  .srchpage .srch{padding:16px 0}
+  .srchpage .srch input{font-size:17px}
+  .srchpage .srch .sg{width:32px;height:32px;font-size:14px}
+  .srchpage .grid{margin-top:40px}
+}
 .sh{display:flex;align-items:baseline;gap:11px;margin-bottom:18px}
 .sh .no{font-family:"Noto Serif SC",serif;font-size:10.5px;letter-spacing:.24em;color:var(--red)}
 .sh h2{margin:0;font-family:"Noto Serif SC",serif;font-size:15.5px;letter-spacing:.26em;font-weight:600}
@@ -765,6 +780,14 @@ function goBook(id){ histPush(shelf.q); sugHide(); location.hash="#/book/"+id; }
 function shelfRender(){
   var grid=document.getElementById("grid"); if(!grid) return;
   var list=shelfList(), has=shelf.q.trim()!=="", cat=shelf.cat||"全部";
+  var box0=document.getElementById("srchbox"); if(box0) box0.className=has?"srch on":"srch";
+  if(!has && cat==="全部"){
+    grid.innerHTML="";
+    var e0=document.getElementById("empty"); if(e0) e0.style.display="none";
+    var c0=document.getElementById("cnt"); if(c0) c0.innerHTML="";
+    var m0=document.getElementById("more"); if(m0) m0.style.display="none";
+    return;
+  }
   grid.innerHTML=list.slice(0,shelf.shown).map(bk).join("");
   var emp=document.getElementById("empty"); if(emp) emp.style.display=list.length?"none":"block";
   var cnt=document.getElementById("cnt");
@@ -788,26 +811,17 @@ function shelfRender(){
 }
 function home(){
   document.getElementById("actionbar").className="actionbar hide";
-  return head()+'<div class="wrap">'
-   + '<section class="hero">'
-   + '<div class="pic"><img src="'+IMG.hero+'" alt="宣纸与枝叶"></div>'
-   + '<div class="cap"><div class="lead"><div class="kick">卷 七 · 藏 书</div>'
-   + '<p>书按册收，读不必赶。不必读完，也不必读快——<br>在某一页停下来，就是读过了。</p></div>'
-   + '<div class="vt">一页一页，<br>慢慢<em>读</em>。</div></div></section>'
-   + '<section class="sec"><div class="sh"><span class="no">其 一</span><h2>新 上 架</h2><span class="l"></span><span class="m">NEW ARRIVALS</span></div>'
-   + '<div class="cnt"><span class="l"><b>'+NEWB.length+'</b> 种 新入藏</span><span class="tip">最近一批上架 · 点封面进书</span></div>'
-   + '<div class="grid">'+NEWB.slice(0,PAGE).map(bk).join("")+'</div>'
-   + '<button class="more" data-cat="新上架">看 全部 '+NEWB.length+' 种 新 书</button></section>'
-   + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?(shelf.cat==="新上架"?"新 上 架":esc(shelf.cat)+' 类'):'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
-   + '<div class="srch" id="srchbox"><span class="sg">检</span>'
+  var cls=(shelf.q.trim()?"srch on":"srch");
+  return head()+'<div class="wrap srchpage">'
+   + '<section class="sec sfirst">'
+   + '<div class="'+cls+'" id="srchbox"><span class="sg">检</span>'
    + '<input id="q" type="search" placeholder="搜书名、作者或分类，几千本也翻得到" autocomplete="off" spellcheck="false">'
    + '<span class="clr" id="clr">清 除</span>'
    + '<div class="sug" id="sug"></div></div>'
    + '<div class="cnt" id="cnt"></div>'
-   + '<div class="grid" id="grid">'+BOOKS.slice(0,PAGE).map(bk).join("")+'</div>'
+   + '<div class="grid" id="grid"></div>'
    + '<div class="empty" id="empty">架上暂时没有这一本。<br>换个书名，或只打<em>两个字</em>试试。</div>'
-   + '<button class="more" id="more"></button></section>'
-   + '<div class="ft2"><span>纸上 · 花笺</span><span>|</span><span>书目信息采自豆瓣与本地书库</span><span>|</span><span>© 2026</span></div></div>';
+   + '<button class="more" id="more"></button></section></div>';
 }
 function reco(b){
   var pool=BOOKS.filter(function(x){return x.id!==b.id;});
@@ -1007,7 +1021,15 @@ function route(){
   if(m){ var _k=idOf(m[1]);
     if(_k!=null && !(window.__FULLSET&&window.__FULLSET[_k])){ ensureFull(_k, function(){ route(); }); return; } }
   document.getElementById("app").innerHTML=m?detail(m[1]):(tp?topPage():home());
-  if(!m&&!tp) shelfRender();
+  if(!m&&!tp){
+    shelfRender();
+    try{
+      if(!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)){
+        var _qi=document.getElementById("q");
+        if(_qi) setTimeout(function(){ try{ _qi.focus(); }catch(e){} },40);
+      }
+    }catch(e){}
+  }
   try{
     var _b=null; if(m){ for(var _i=0;_i<BOOKS.length;_i++){ if(String(BOOKS[_i].id)===String(m[1])){_b=BOOKS[_i];break;} } }
     var _t=m&&_b?(_b.title+" · 纸上书库"):(tp?"TOP250 · 纸上书库":"纸上 · 花笺书库");
