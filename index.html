@@ -481,7 +481,7 @@ mark{background:rgba(158,59,50,.14);color:inherit;padding:0 1px;border-radius:1p
 </style>
 
 <!-- SEO / 分享 -->
-<meta name="description" content="纸上 · 花笺书库：收录 2011 本中文电子书，按分类与 TOP250 浏览，支持在线阅读试读，百度网盘、夸克网盘下载 EPUB。">
+<meta name="description" content="纸上 · 花笺书库：收录 2266 本中文电子书，按分类与 TOP250 浏览，支持在线阅读试读，百度网盘、夸克网盘下载 EPUB。">
 <meta name="keywords" content="电子书,EPUB下载,中文电子书,豆瓣高分书单,豆瓣TOP250,免费试读,百度网盘,夸克网盘,纸上书库">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#faf7f1">
@@ -494,18 +494,18 @@ mark{background:rgba(158,59,50,.14);color:inherit;padding:0 1px;border-radius:1p
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="纸上 · 花笺书库">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="纸上 · 花笺书库｜2011 本中文电子书，可试读可下载">
-<meta property="og:description" content="2011 本中文电子书，分类浏览、TOP250、在线试读、百度/夸克网盘下载。">
+<meta property="og:title" content="纸上 · 花笺书库｜2266 本中文电子书，可试读可下载">
+<meta property="og:description" content="2266 本中文电子书，分类浏览、TOP250、在线试读、百度/夸克网盘下载。">
 <meta property="og:url" content="https://16237135.github.io/zhishang-shuli/">
 <meta property="og:image" content="https://16237135.github.io/zhishang-shuli/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="纸上 · 花笺书库｜2011 本中文电子书">
+<meta name="twitter:title" content="纸上 · 花笺书库｜2266 本中文电子书">
 <meta name="twitter:description" content="分类浏览、TOP250、在线试读、百度/夸克网盘下载。">
 <meta name="twitter:image" content="https://16237135.github.io/zhishang-shuli/cover.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"纸上 · 花笺书库","alternateName":"纸上书库","url":"https://16237135.github.io/zhishang-shuli/","inLanguage":"zh-CN","description":"2011 本中文电子书，支持在线试读与网盘下载。","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://16237135.github.io/zhishang-shuli/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+{"@context":"https://schema.org","@type":"WebSite","name":"纸上 · 花笺书库","alternateName":"纸上书库","url":"https://16237135.github.io/zhishang-shuli/","inLanguage":"zh-CN","description":"2266 本中文电子书，支持在线试读与网盘下载。","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://16237135.github.io/zhishang-shuli/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"纸上 · 花笺书库 全部书目","url":"https://16237135.github.io/zhishang-shuli/","isPartOf":{"@type":"WebSite","name":"纸上 · 花笺书库","url":"https://16237135.github.io/zhishang-shuli/"},"about":"中文电子书"}
@@ -929,8 +929,8 @@ function detail(id){
         return '<a class="'+cls+'" href="'+db+'" target="_blank" rel="noopener" title="'+tip+'">豆</a>';
       })()+'<span>'+esc(b.cat)+'</span>'+(b.file?'<span>'+esc(b.file)+(b.pdf?'·PDF':'')+'</span>':'')+(b.size&&b.size!=="—"?'<span>'+esc(b.size)+'</span>':'')+'</div></div>'
    + '<div class="dside"><div class="vt">'+esc(subcat(b))+'</div><div class="seal">阅</div></div></div>'
-   + '<div class="scorebar"><div class="cell"><b class="r">'+b.score+'</b><span>豆 瓣</span></div>'
-   + '<div class="cell"><b>'+b.readers+'</b><span>人 评 价</span></div>'
+   + '<div class="scorebar"><div class="cell"><b class="r">'+esc(b.score||'—')+'</b><span>豆 瓣</span></div>'
+   + '<div class="cell"><b>'+esc(b.readers||'—')+'</b><span>人 评 价</span></div>'
    + '<div class="cell"><b>'+(dl?dl.length:0)+'</b><span>条 下 载 线 路</span></div></div>'
    + '<div class="acts">'+actsHtml+'</div>'
    + (dl?'<div class="wbnote">提取码 '+dr[0].c+'，链接已带提取码；'+dr.map(function(d){return d.n;}).join(' / ')+' 各 1 条。</div>'
