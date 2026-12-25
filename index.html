@@ -465,27 +465,60 @@ img{display:block;max-width:100%}
   .hd .nav .navpre{display:none}
 }
 @keyframes skel{0%{background-position:200% 0}100%{background-position:-80% 0}}
+/* ===== 搜索建议 / 高亮 ===== */
+.srch{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:-1px;z-index:60;background:#fffdf8;
+  border:1px solid var(--line);border-radius:2px;box-shadow:0 14px 34px rgba(31,28,24,.13);overflow:hidden;display:none}
+.sug.on{display:block}
+.sug .sh{font-size:10.5px;letter-spacing:.18em;color:var(--gray);padding:9px 13px 5px}
+.sugit{display:flex;align-items:baseline;gap:8px;padding:8px 13px;cursor:pointer;border-top:1px solid rgba(31,28,24,.06)}
+.sugit:first-child{border-top:0}
+.sugit b{font-family:"Noto Serif SC",serif;font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugit span{font-size:11px;color:var(--gray);margin-left:auto;white-space:nowrap;flex:0 0 auto}
+.sugit.sel,.sugit:hover{background:#f6f1e7}
+mark{background:rgba(158,59,50,.14);color:inherit;padding:0 1px;border-radius:1px}
+@media(max-width:640px){.sugit b{font-size:14px}.sugit{padding:10px 13px}}
 </style>
 
 <!-- SEO / 分享 -->
-<meta name="description" content="纸上 · 花笺书库：收录 1755 本中文电子书，支持按分类、TOP250 浏览，在线阅读试读，百度网盘与夸克网盘下载。">
+<meta name="description" content="纸上 · 花笺书库：收录 2011 本中文电子书，按分类与 TOP250 浏览，支持在线阅读试读，百度网盘、夸克网盘下载 EPUB。">
+<meta name="keywords" content="电子书,EPUB下载,中文电子书,豆瓣高分书单,豆瓣TOP250,免费试读,百度网盘,夸克网盘,纸上书库">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#faf7f1">
-<link rel="canonical" href="https://16237135.github.io/zhishang-shuli/index.html">
+<link rel="canonical" href="https://16237135.github.io/zhishang-shuli/">
+<link rel="preconnect" href="https://16237135.github.io" crossorigin>
+<link rel="preload" as="script" href="data-lite.js">
+<link rel="preload" as="script" href="data-py.js">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23faf7f1%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%225%22%20fill%3D%22%239e3b32%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-size%3D%2226%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23faf7f1%22%3E%E7%AC%BA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="cover.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="纸上 · 花笺书库">
-<meta property="og:title" content="纸上 · 花笺书库">
-<meta property="og:description" content="1755 本中文电子书，分类浏览、TOP250、在线试读、网盘下载。">
-<meta property="og:url" content="https://16237135.github.io/zhishang-shuli/index.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="纸上 · 花笺书库｜2011 本中文电子书，可试读可下载">
+<meta property="og:description" content="2011 本中文电子书，分类浏览、TOP250、在线试读、百度/夸克网盘下载。">
+<meta property="og:url" content="https://16237135.github.io/zhishang-shuli/">
 <meta property="og:image" content="https://16237135.github.io/zhishang-shuli/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="纸上 · 花笺书库｜2011 本中文电子书">
+<meta name="twitter:description" content="分类浏览、TOP250、在线试读、百度/夸克网盘下载。">
+<meta name="twitter:image" content="https://16237135.github.io/zhishang-shuli/cover.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"纸上 · 花笺书库","alternateName":"纸上书库","url":"https://16237135.github.io/zhishang-shuli/","inLanguage":"zh-CN","description":"2011 本中文电子书，支持在线试读与网盘下载。","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://16237135.github.io/zhishang-shuli/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"纸上 · 花笺书库 全部书目","url":"https://16237135.github.io/zhishang-shuli/","isPartOf":{"@type":"WebSite","name":"纸上 · 花笺书库","url":"https://16237135.github.io/zhishang-shuli/"},"about":"中文电子书"}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "纸上书库高分书单", "numberOfItems": 2011, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "红楼梦脂评汇校本", "url": "https://16237135.github.io/zhishang-shuli/book/74.html", "author": {"@type": "Person", "name": "曹雪芹 / 吴铭恩"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "脂砚斋评石头记", "url": "https://16237135.github.io/zhishang-shuli/book/233.html", "author": {"@type": "Person", "name": "曹雪芹"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "史记", "url": "https://16237135.github.io/zhishang-shuli/book/1032.html", "author": {"@type": "Person", "name": "汉司马迁"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "红楼梦", "url": "https://16237135.github.io/zhishang-shuli/book/73.html", "author": {"@type": "Person", "name": "曹雪芹 / 无名氏"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "南京大屠杀", "url": "https://16237135.github.io/zhishang-shuli/book/130.html", "author": {"@type": "Person", "name": "张纯如"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "唐诗鉴赏辞典", "url": "https://16237135.github.io/zhishang-shuli/book/1064.html", "author": {"@type": "Person", "name": "上海辞书出版社文学鉴赏辞典编纂中心"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Book", "name": "我的团长我的团", "url": "https://16237135.github.io/zhishang-shuli/book/1110.html", "author": {"@type": "Person", "name": "兰晓龙"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Book", "name": "哈利·波特全集", "url": "https://16237135.github.io/zhishang-shuli/book/1262.html", "author": {"@type": "Person", "name": "J·K·罗琳"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Book", "name": "图解心经", "url": "https://16237135.github.io/zhishang-shuli/book/1495.html", "author": {"@type": "Person", "name": "吉布著 (唐) 玄奘法师原译"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Book", "name": "卡拉马佐夫兄弟", "url": "https://16237135.github.io/zhishang-shuli/book/101.html", "author": {"@type": "Person", "name": "陀思妥耶夫斯基"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Book", "name": "《毛泽东年谱》", "url": "https://16237135.github.io/zhishang-shuli/book/674.html", "author": {"@type": "Person", "name": "中央文献研究室"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Book", "name": "李白全集", "url": "https://16237135.github.io/zhishang-shuli/book/906.html", "author": {"@type": "Person", "name": "李白"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Book", "name": "毛泽东选集", "url": "https://16237135.github.io/zhishang-shuli/book/1294.html", "author": {"@type": "Person", "name": "毛泽东"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Book", "name": "坟", "url": "https://16237135.github.io/zhishang-shuli/book/1367.html", "author": {"@type": "Person", "name": "鲁迅"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Book", "name": "红楼梦（俞平伯精校评点脂批本）", "url": "https://16237135.github.io/zhishang-shuli/book/1440.html", "author": {"@type": "Person", "name": "曹雪芹 / 无名氏 续 / 脂砚斋 评 / 俞平伯 评点"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Book", "name": "悲惨世界", "url": "https://16237135.github.io/zhishang-shuli/book/14.html", "author": {"@type": "Person", "name": "雨果"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "Book", "name": "道德经", "url": "https://16237135.github.io/zhishang-shuli/book/18.html", "author": {"@type": "Person", "name": "老子"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "Book", "name": "大明王朝1566", "url": "https://16237135.github.io/zhishang-shuli/book/29.html", "author": {"@type": "Person", "name": "刘和平"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "Book", "name": "动物农场", "url": "https://16237135.github.io/zhishang-shuli/book/38.html", "author": {"@type": "Person", "name": "乔治·奥威尔"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "Book", "name": "二十四史", "url": "https://16237135.github.io/zhishang-shuli/book/43.html", "author": {"@type": "Person", "name": "中华书局编辑部"}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "Book", "name": "金瓶梅", "url": "https://16237135.github.io/zhishang-shuli/book/92.html", "author": {"@type": "Person", "name": "兰陵笑笑生"}}}, {"@type": "ListItem", "position": 22, "item": {"@type": "Book", "name": "鲁迅全集", "url": "https://16237135.github.io/zhishang-shuli/book/111.html", "author": {"@type": "Person", "name": "鲁迅"}}}, {"@type": "ListItem", "position": 23, "item": {"@type": "Book", "name": "乱世佳人", "url": "https://16237135.github.io/zhishang-shuli/book/112.html", "author": {"@type": "Person", "name": "玛格丽特·米切尔"}}}, {"@type": "ListItem", "position": 24, "item": {"@type": "Book", "name": "三体全集", "url": "https://16237135.github.io/zhishang-shuli/book/160.html", "author": {"@type": "Person", "name": "刘慈欣"}}}, {"@type": "ListItem", "position": 25, "item": {"@type": "Book", "name": "沈从文的后半生", "url": "https://16237135.github.io/zhishang-shuli/book/534.html", "author": {"@type": "Person", "name": "张新颖"}}}, {"@type": "ListItem", "position": 26, "item": {"@type": "Book", "name": "冰与火之歌", "url": "https://16237135.github.io/zhishang-shuli/book/720.html", "author": {"@type": "Person", "name": "乔治 R.R.马丁"}}}, {"@type": "ListItem", "position": 27, "item": {"@type": "Book", "name": "梵高手稿", "url": "https://16237135.github.io/zhishang-shuli/book/812.html", "author": {"@type": "Person", "name": "H. 安娜·苏"}}}, {"@type": "ListItem", "position": 28, "item": {"@type": "Book", "name": "世界美术名作二十讲", "url": "https://16237135.github.io/zhishang-shuli/book/1035.html", "author": {"@type": "Person", "name": "傅雷"}}}, {"@type": "ListItem", "position": 29, "item": {"@type": "Book", "name": "艺术的故事", "url": "https://16237135.github.io/zhishang-shuli/book/1183.html", "author": {"@type": "Person", "name": "贡布里希"}}}, {"@type": "ListItem", "position": 30, "item": {"@type": "Book", "name": "野草", "url": "https://16237135.github.io/zhishang-shuli/book/1271.html", "author": {"@type": "Person", "name": "鲁迅"}}}, {"@type": "ListItem", "position": 31, "item": {"@type": "Book", "name": "筚路维艰", "url": "https://16237135.github.io/zhishang-shuli/book/1300.html", "author": {"@type": "Person", "name": "萧冬连"}}}, {"@type": "ListItem", "position": 32, "item": {"@type": "Book", "name": "东晋门阀政治", "url": "https://16237135.github.io/zhishang-shuli/book/1338.html", "author": {"@type": "Person", "name": "田余庆"}}}, {"@type": "ListItem", "position": 33, "item": {"@type": "Book", "name": "银河帝国", "url": "https://16237135.github.io/zhishang-shuli/book/1352.html", "author": {"@type": "Person", "name": "艾萨克·阿西莫夫"}}}, {"@type": "ListItem", "position": 34, "item": {"@type": "Book", "name": "毛泽东传", "url": "https://16237135.github.io/zhishang-shuli/book/1458.html", "author": {"@type": "Person", "name": "逄先知 金冲及"}}}, {"@type": "ListItem", "position": 35, "item": {"@type": "Book", "name": "黑衣修士", "url": "https://16237135.github.io/zhishang-shuli/book/2154741.html", "author": {"@type": "Person", "name": "「俄罗斯」契诃夫"}}}, {"@type": "ListItem", "position": 36, "item": {"@type": "Book", "name": "契诃夫短篇小说选", "url": "https://16237135.github.io/zhishang-shuli/book/25897649.html", "author": {"@type": "Person", "name": "契诃夫"}}}, {"@type": "ListItem", "position": 37, "item": {"@type": "Book", "name": "追寻逝去的时光 第五卷：女囚", "url": "https://16237135.github.io/zhishang-shuli/book/35560940.html", "author": {"@type": "Person", "name": "马塞尔·普鲁斯特 周克希"}}}, {"@type": "ListItem", "position": 38, "item": {"@type": "Book", "name": "活着", "url": "https://16237135.github.io/zhishang-shuli/book/1.html", "author": {"@type": "Person", "name": "余华"}}}, {"@type": "ListItem", "position": 39, "item": {"@type": "Book", "name": "邓小平时代", "url": "https://16237135.github.io/zhishang-shuli/book/34.html", "author": {"@type": "Person", "name": "傅高义"}}}, {"@type": "ListItem", "position": 40, "item": {"@type": "Book", "name": "资本论", "url": "https://16237135.github.io/zhishang-shuli/book/170.html", "author": {"@type": "Person", "name": "卡尔·马克思"}}}]}</script>
 </head>
 <body>
 <div id="app"><div style="padding:0 0 40px"><div style="display:flex;align-items:center;gap:11px;padding:15px 20px 13px;border-bottom:1px solid rgba(31,28,24,.13)"><span style="width:26px;height:26px;background:#9e3b32;color:#fff;display:grid;place-items:center;font-family:'Noto Serif SC',serif;font-size:14px">笺</span><b style="font-family:'Noto Serif SC',serif;font-size:16px;letter-spacing:.36em;font-weight:600">纸上</b><span style="flex:1"></span><span style="font-size:11px;color:#9b9184;letter-spacing:.18em">载 入 中</span></div><div style="max-width:1180px;margin:0 auto;padding:0 20px"><div style="height:240px;margin-top:26px;background:linear-gradient(100deg,#f2ece1 30%,#f7f2ea 50%,#f2ece1 70%);background-size:200% 100%;animation:skel 1.4s linear infinite"></div><div style="margin-top:34px;font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:.3em;color:#6c6357">其 一 · 新 上 架</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px;margin-top:22px"><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div><div style="aspect-ratio:2/3;background:#f2ece1"></div></div></div></div></div>
 <div id="progress"></div>
 <div id="actionbar" class="actionbar hide"></div>
 <div id="toast"></div>
+<script src="data-py.js"></script>
+<script src="data-idx.js"></script>
 <script src="data-lite.js"></script>
 <script>
 
@@ -581,7 +614,7 @@ function bk(b,i){
   return '<a class="bk" href="#/book/'+slugOf(b)+'">'
    + '<div class="pic"><img src="'+coverOf(b)+'" alt="'+esc(b.title)+' 封面" loading="lazy" decoding="async"></div>'
    + '<div class="vt">'+esc(b.author)+'</div>'
-   + '<div class="au" title="'+esc(b.title)+'">'+esc(b.title)+'</div>'
+   + '<div class="au" title="'+esc(b.title)+'">'+hlTitle(b.title)+'</div>'
    + '<div class="mt"><b>'+b.score+'</b><i></i><span>'+esc(b.cat)+'</span>'+(b.file?'<i></i><span class="f">'+esc(b.file)+(b.pdf?'·PDF':'')+'</span>':'')+'</div></a>';
 }
 var PAGE=40, MORE=120, shelf={q:"",shown:PAGE,cat:"全部"};
@@ -623,16 +656,110 @@ var PICKMAP={}; PICKS.forEach(function(id,i){PICKMAP[id]=i;});
   head.sort(function(x,y){return PICKMAP[x.id]-PICKMAP[y.id];});
   RANK=head.concat(rest);
 })();
+function nm(s){return String(s||"").toLowerCase().replace(/[\s\u3000·・,，。.:：;；!！?？"'“”‘’()（）\[\]【】《》<>_\-—\/\\|]+/g,"");}
+function pyKey(b){ return (window.PYI&&PYI[b.id])||""; }
+function hayOf(b){
+  if(b.__h) return b.__h;
+  var _ix=(window.BIDX&&BIDX[b.id])||"";
+  b.__h = nm(b.title)+"\u0001"+nm(b.author)+"\u0001"+nm(b.cat)+"\u0001"+nm(b.publisher)+"\u0001"+nm(b.isbn||_ix)+"\u0001"+nm(b.sub)+"\u0001"+nm(b.translator);
+  return b.__h;
+}
+function newOpen(){ return NEWB.length&&NEWB[0].open||""; }
 function shelfList(){
-  var cat=shelf.cat||"全部", q=shelf.q.trim().toLowerCase();
+  var cat=shelf.cat||"全部", q=shelf.q.trim();
   if(cat==="新上架") return NEWB;
   var base=cat==="全部"?RANK:RANK.filter(function(b){return b.cat===cat;});
   if(!q) return base;
-  return base.filter(function(b){
-    var s=(b.title+" "+b.author+" "+b.cat+" "+(b.publisher||"")+" "+(b.translator||"")+" "+(b.isbn||"")+" "+(b.blurb||"")).toLowerCase();
-    return s.indexOf(q)>=0;
-  });
+  var toks=q.toLowerCase().split(/\s+/).map(nm).filter(Boolean);
+  if(!toks.length) return base;
+  var no=typeof newOpen==="function"?newOpen():"", out=[];
+  for(var i=0;i<base.length;i++){
+    var b=base[i], h=hayOf(b), py=pyKey(b), ti=nm(b.title), total=0, ok=true;
+    for(var t=0;t<toks.length;t++){
+      var k=toks[t], sc=0;
+      if(h.indexOf(k)>=0){
+        if(ti===k) sc=100;
+        else if(ti.indexOf(k)===0) sc=85;
+        else if(ti.indexOf(k)>0) sc=64;
+        else if(nm(b.author).indexOf(k)>=0) sc=46;
+        else if(nm(b.isbn||(window.BIDX&&BIDX[b.id])||"").indexOf(k)>=0) sc=40;
+        else sc=18;
+      } else if(py){
+        var segs=py.split("~"), i1=segs[0]||"", f1=segs[1]||"", iA=i1.split("|")[1]||"", fA=f1.split("|")[1]||"";
+        var iT=i1.split("|")[0]||"", fT=f1.split("|")[0]||"";
+        if(iT===k||fT===k) sc=72;
+        else if(fT.indexOf(k)===0) sc=48;
+        else if(iT.indexOf(k)===0) sc=36;
+        else if(fT.indexOf(k)>0) sc=26;
+        else if(iT.indexOf(k)>0) sc=22;
+        else if(fA.indexOf(k)===0||iA.indexOf(k)===0) sc=12;
+      }
+      if(!sc){ ok=false; break; }
+      total+=sc;
+    }
+    if(ok){
+      var v=parseFloat(b.score); if(v>0) total+=v*0.6;
+      var _py=pyKey(b);
+      if(_py){
+        var _s=_py.split("~"), _ft=(_s[1]||"").split("|")[0], _it=(_s[0]||"").split("|")[0], _join=toks.join("");
+        if(_ft===_join||_it===_join) total+=30;
+        else if(_ft.indexOf(_join)===0) total+=16;
+      }
+      if(no && b.open===no) total+=3;
+      out.push([total,b]);
+    }
+  }
+  out.sort(function(x,y){return y[0]-x[0];});
+  return out.map(function(p){return p[1];});
 }
+function hlTitle(t){
+  var q=shelf.q.trim(); if(!q) return esc(t);
+  var toks=q.toLowerCase().split(/\s+/).filter(Boolean).sort(function(a,b){return b.length-a.length;});
+  var out=esc(t), low=out.toLowerCase();
+  for(var i=0;i<toks.length;i++){
+    var k=toks[i], pos=low.indexOf(k);
+    if(pos>=0){ out=out.slice(0,pos)+"<mark>"+out.slice(pos,pos+k.length)+"</mark>"+out.slice(pos+k.length); low=out.toLowerCase(); }
+  }
+  return out;
+}
+function suggestList(){
+  var q=shelf.q.trim(); if(!q) return [];
+  return shelfList().slice(0,8);
+}
+var SUG={list:[],i:-1};
+function sugRender(){
+  var box=document.getElementById("sug"); if(!box) return;
+  var q=shelf.q.trim();
+  if(!q){
+    var h=[]; try{h=JSON.parse(localStorage.getItem("sh_hist")||"[]");}catch(e){}
+    if(!h.length){ box.className="sug"; box.innerHTML=""; return; }
+    box.innerHTML='<div class="sh">最 近 搜 过</div>'+h.map(function(t){
+      return '<div class="sugit" data-hist="'+esc(t)+'"><b>'+esc(t)+'</b><span>历史</span></div>';
+    }).join("");
+    box.className="sug on"; return;
+  }
+  var list=suggestList(); SUG.list=list; SUG.i=-1;
+  if(!list.length){ box.innerHTML='<div class="sh">没有找到，试试只打两个字</div>'; box.className="sug on"; return; }
+  box.innerHTML='<div class="sh">共 '+shelfList().length+' 种 · 回车直达</div>'+list.map(function(b,k){
+    return '<div class="sugit" data-id="'+b.id+'" data-k="'+k+'"><b>'+hlTitle(b.title)+'</b><span>'+esc(b.author||"")+' · '+esc(b.cat)+(b.score&&b.score!=="—"?" · "+b.score:"")+'</span></div>';
+  }).join("");
+  box.className="sug on";
+}
+function sugHide(){ var box=document.getElementById("sug"); if(box){ box.className="sug"; } SUG.i=-1; }
+function sugMove(d){
+  if(!SUG.list.length) return;
+  SUG.i=(SUG.i+d+SUG.list.length)%SUG.list.length;
+  var items=document.querySelectorAll("#sug .sugit");
+  for(var i=0;i<items.length;i++) items[i].className="sugit"+(i===SUG.i?" sel":"");
+  var el=items[SUG.i]; if(el&&el.scrollIntoView) el.scrollIntoView({block:"nearest"});
+}
+function histPush(q){
+  q=(q||"").trim(); if(!q) return;
+  var h=[]; try{h=JSON.parse(localStorage.getItem("sh_hist")||"[]");}catch(e){}
+  h=[q].concat(h.filter(function(x){return x!==q;})).slice(0,6);
+  try{localStorage.setItem("sh_hist",JSON.stringify(h));}catch(e){}
+}
+function goBook(id){ histPush(shelf.q); sugHide(); location.hash="#/book/"+id; }
 function shelfRender(){
   var grid=document.getElementById("grid"); if(!grid) return;
   var list=shelfList(), has=shelf.q.trim()!=="", cat=shelf.cat||"全部";
@@ -672,7 +799,8 @@ function home(){
    + '<section class="sec"><div class="sh"><span class="no">其 二</span><h2>'+((shelf.cat&&shelf.cat!=="全部")?(shelf.cat==="新上架"?"新 上 架":esc(shelf.cat)+' 类'):'搜 索')+'</h2><span class="l"></span><span class="m">SEARCH</span></div>'
    + '<div class="srch" id="srchbox"><span class="sg">检</span>'
    + '<input id="q" type="search" placeholder="搜书名、作者或分类，几千本也翻得到" autocomplete="off" spellcheck="false">'
-   + '<span class="clr" id="clr">清 除</span></div>'
+   + '<span class="clr" id="clr">清 除</span>'
+   + '<div class="sug" id="sug"></div></div>'
    + '<div class="cnt" id="cnt"></div>'
    + '<div class="grid" id="grid">'+BOOKS.slice(0,PAGE).map(bk).join("")+'</div>'
    + '<div class="empty" id="empty">架上暂时没有这一本。<br>换个书名，或只打<em>两个字</em>试试。</div>'
@@ -883,7 +1011,11 @@ function route(){
     var _t=m&&_b?(_b.title+" · 纸上书库"):(tp?"TOP250 · 纸上书库":"纸上 · 花笺书库");
     if(document.title!==_t) document.title=_t;
     var _md=document.querySelector('meta[name="description"]');
-    if(_md) _md.setAttribute("content", (m&&_b)?(_b.title+"（"+(_b.author||"")+"）《"+_b.title+"》简介、豆瓣评分、在线试读与百度/夸克网盘下载 — 纸上 · 花笺书库"):"纸上 · 花笺书库：1755 本中文电子书，分类浏览、TOP250、在线试读、百度网盘与夸克网盘下载。");
+    if(_md) _md.setAttribute("content", (m&&_b)?(_b.title+"（"+(_b.author||"")+"）《"+_b.title+"》简介、豆瓣评分、在线阅读试读与百度/夸克网盘下载"+(/subject\/(\d+)/.test(_b.db||"")?"，豆瓣 "+_b.db.match(/subject\/(\d+)/)[1]:"")+" — 纸上 · 花笺书库"):("纸上 · 花笺书库：收录 "+BOOKS.length+" 本中文电子书，分类浏览、TOP250、在线试读、百度网盘与夸克网盘下载。"));
+    var _oi=document.querySelector('meta[property="og:image"]');
+    if(_oi) _oi.setAttribute("content", (m&&_b)?("https://16237135.github.io/zhishang-shuli/"+(window.CDN&&CDN[_b.c]||("covers/"+_b.id+".jpg"))):"https://16237135.github.io/zhishang-shuli/cover.png");
+    var _ou=document.querySelector('meta[property="og:url"]');
+    if(_ou) _ou.setAttribute("content", "https://16237135.github.io/zhishang-shuli/"+(m?("book/"+idOf(m[1])+".html"):""));
     var _og=document.querySelector('meta[property="og:title"]');
     if(_og) _og.setAttribute("content",_t);
   }catch(e){}
@@ -892,8 +1024,27 @@ function route(){
 document.addEventListener("input",function(e){
   if(e.target && e.target.id==="q"){
     shelf.q=e.target.value; shelf.shown=PAGE;
-    clearTimeout(window.__st); window.__st=setTimeout(shelfRender,110);
+    clearTimeout(window.__st);
+    window.__st=setTimeout(function(){ shelfRender(); sugRender(); },110);
   }
+});
+document.addEventListener("keydown",function(e){
+  if(!e.target || e.target.id!=="q") return;
+  if(e.key==="ArrowDown"){ e.preventDefault(); sugMove(1); return; }
+  if(e.key==="ArrowUp"){ e.preventDefault(); sugMove(-1); return; }
+  if(e.key==="Enter"){
+    e.preventDefault();
+    var pick=(SUG.i>=0&&SUG.list[SUG.i])||SUG.list[0]||shelfList()[0];
+    if(pick){ goBook(pick.id); }
+    return;
+  }
+  if(e.key==="Escape"){ sugHide(); }
+});
+document.addEventListener("focusin",function(e){
+  if(e.target && e.target.id==="q"){ sugRender(); }
+});
+document.addEventListener("focusout",function(e){
+  if(e.target && e.target.id==="q"){ setTimeout(sugHide,160); }
 });
 document.addEventListener("click",function(e){
   if(!e.target.closest) return;
@@ -908,9 +1059,17 @@ document.addEventListener("click",function(e){
     return;
   }
   if(e.target.closest("#more")){ shelf.shown+=MORE; shelfRender(); return; }
+  var si=e.target.closest("#sug .sugit");
+  if(si){
+    var hid=si.getAttribute("data-hist");
+    if(hid){ var qi=document.getElementById("q"); if(qi){ qi.value=hid; } shelf.q=hid; shelf.shown=PAGE; shelfRender(); histPush(hid); setTimeout(function(){var q2=document.getElementById("q"); if(q2)q2.focus();},10); }
+    else { goBook(si.getAttribute("data-id")); }
+    return;
+  }
   if(e.target.closest("#clr")){
     clearTimeout(window.__st);
     var q=document.getElementById("q"); if(q){ q.value=""; shelf.q=""; shelf.shown=PAGE; shelfRender(); q.focus(); }
+    sugRender();
   }
 });
 window.addEventListener("hashchange",route);
@@ -919,6 +1078,13 @@ window.addEventListener("scroll",function(){
   var h=document.documentElement.scrollHeight-window.innerHeight;
   el.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
 },{passive:true});
+(function(){
+  var m=location.search.match(/[?&]q=([^&]*)/);
+  if(m){
+    try{ shelf.q=decodeURIComponent(m[1].replace(/\+/g," ")); }catch(e){ shelf.q=m[1]; }
+    setTimeout(function(){ var qi=document.getElementById("q"); if(qi){ qi.value=shelf.q; } },60);
+  }
+})();
 route();
 </script>
 

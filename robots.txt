@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /previews/
+Disallow: /*?q=
+
 Sitemap: https://16237135.github.io/zhishang-shuli/sitemap.xml
