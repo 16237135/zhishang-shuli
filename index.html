@@ -461,10 +461,33 @@ img{display:block;max-width:100%}
 /* ---------- 导航右侧：收录本数 ---------- */
 .hd .nav{white-space:nowrap;letter-spacing:.1em;font-size:11px;color:var(--gray);font-family:"Noto Serif SC",serif}
 .hd .nav b{font-weight:700;color:var(--red);letter-spacing:.04em;font-size:11.5px;font-family:inherit}
+/* ---------- 手机端分类导航：☰ 抽屉 ---------- */
+.mnb{display:none}
+.mnav{display:none}
+@keyframes mup{from{transform:translateY(26px);opacity:.55}to{transform:translateY(0);opacity:1}}
 @media(max-width:640px){
-  .hd .cnav{min-width:0}
+  .hd .cnav{min-width:0;display:none}
   .hd .nav{flex:0 0 auto;letter-spacing:0;font-size:10px;padding-left:8px}
   .hd .nav .navpre{display:none}
+  .mnb{display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:28px;height:26px;margin-left:4px;padding:0;border:1px solid var(--line);border-radius:2px;
+    background:#fffdf8;cursor:pointer}
+  .mnb i{display:block;width:12px;height:1px;background:var(--gray2);
+    box-shadow:0 -4px 0 var(--gray2),0 4px 0 var(--gray2)}
+  .mnav.on{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:210;background:rgba(31,28,24,.34)}
+  .mnav .mp{position:absolute;left:0;right:0;bottom:0;background:#faf7ef;
+    border-top:1px solid var(--line);padding:15px 18px calc(24px + env(safe-area-inset-bottom));
+    animation:mup .24s ease-out}
+  .mnav .mh{display:flex;align-items:center;justify-content:space-between;
+    font-size:10.5px;letter-spacing:.22em;color:var(--gray2);
+    padding-bottom:11px;border-bottom:1px solid var(--line);font-family:"Noto Serif SC",serif}
+  .mnav .mh button{border:0;background:none;padding:0 2px;font-size:17px;line-height:1;
+    color:var(--gray);cursor:pointer;font-family:inherit}
+  .mnav .ml{display:flex;flex-wrap:wrap;gap:9px;padding-top:15px}
+  .mnav .ml a{font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);
+    padding:9px 16px;border:1px solid var(--line);border-radius:2px;background:#fffdf8;text-decoration:none}
+  .mnav .ml a.on{color:var(--red);border-color:rgba(158,42,38,.34);background:#fdf3ef}
+  .mnav .ml a.tn{color:var(--red);border-color:rgba(158,42,38,.3)}
 }
 @keyframes skel{0%{background-position:200% 0}100%{background-position:-80% 0}}
 /* ===== 搜索建议 / 高亮 ===== */
@@ -627,7 +650,11 @@ function head(cur){
   return '<header class="hd"><div class="wrap in"><div class="seal">笺</div>'
    + '<a class="brand" href="#/" data-cat="全部">纸上</a>'
    + '<nav class="cnav">'+navc+'<a class="tnav'+(cur==="TOP250"?' on':'')+'" href="#/top250">TOP250</a></nav><div class="sp"></div>'
-   + '<span class="nav"><span class="navpre">本站收录电子书 </span><b>'+BOOKS.length+'</b> 本</span></div></header>';
+   + '<span class="nav"><span class="navpre">本站收录电子书 </span><b>'+BOOKS.length+'</b> 本</span>'
+   + '<button class="mnb" id="mnavBtn" aria-label="分类导航"><i></i></button></div></header>'
+   + '<div class="mnav" id="mnav"><div class="mp"><div class="mh"><span>分 类 · 导 航</span><button id="mnavX" aria-label="关闭">×</button></div><div class="ml">'
+   + navc + '<a class="tn'+(cur==="TOP250"?' on':'')+'" href="#/top250">TOP250</a>'
+   + '</div></div></div>';
 }
 function bk(b,i){
   return '<a class="bk" href="#/book/'+slugOf(b)+'">'
@@ -1072,11 +1099,19 @@ document.addEventListener("focusin",function(e){
 document.addEventListener("focusout",function(e){
   if(e.target && e.target.id==="q"){ setTimeout(sugHide,160); }
 });
+function mnavToggle(v){var m=document.getElementById("mnav");if(m)m.className=v?"mnav on":"mnav";}
+document.addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest("#mnavBtn")){mnavToggle(true);return;}
+  if(e.target.closest("#mnavX")){mnavToggle(false);return;}
+  if(e.target.id==="mnav"){mnavToggle(false);return;}
+});
 document.addEventListener("click",function(e){
   if(!e.target.closest) return;
   var ca=e.target.closest("[data-cat]");
   if(ca){
     e.preventDefault();
+    mnavToggle(false);
     var c=ca.getAttribute("data-cat");
     shelf.cat=c; shelf.q=""; shelf.shown=PAGE;
     var qi=document.getElementById("q"); if(qi) qi.value="";
